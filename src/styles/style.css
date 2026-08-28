@@ -1,0 +1,670 @@
+/* ================================== GLOBAL  ================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #181818;
+  color: #eee;
+
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  overflow: scroll;
+}
+
+main {
+  padding: 40px 50px;
+}
+
+.arrow {
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+/* go back to top button */
+.top-arrow {
+  color: #999;
+  text-decoration: none;
+  font-size: 18px;
+  padding-left: 5px;
+  padding-top: 3px;
+}
+
+/* ================================== TOP BANNER  ================================== */
+.top-banner {
+  display: flex;
+  justify-content: space-between;
+}
+
+.banner-right {
+  display: flex;
+  align-items: center;
+}
+
+/* star logo */
+.logo {
+  width: 60px;
+  height: 60px;
+
+  font-size: 35px;
+
+  border-radius: 50%;
+
+  background: #eee;
+
+  color: #111;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+/* socials menu */
+.socials-menu {
+  margin-left: auto;
+  position: relative;
+  display: inline-block;
+}
+
+.socials-menu button {
+  font-size: 55px;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.socials-content {
+  display: none;
+  position: absolute;
+  background-color: #111;
+  z-index: 2;
+  right: 100%;
+  top: 0;
+
+  padding: 10px;
+  min-width: 250px;
+  font-size: 18px;
+}
+
+.socials-menu.open .socials-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.socials-content a {
+  color: #999;
+  text-decoration: underline;
+  font-size: 15px;
+  padding-left: 5px;
+  padding-top: 3px;
+}
+
+.socials-content a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.socials-content a:hover {
+  color: #eee;
+}
+
+/* admin login */
+.auth-menu {
+  margin-left: auto;
+  position: relative;
+  display: inline-block;
+}
+
+.auth-button {
+  font-size: 30px;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.logout-button, .edit-mode-button {
+  font-size: 20px;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.logout-button:hover, .edit-mode-button:hover, .socials-menu:hover {
+  color: gray;
+}
+
+.auth-content {
+  display: none;
+  position: absolute;
+  background-color: #111;
+  z-index: 2;
+  right: 100%;
+  top: 0;
+
+  padding: 10px;
+  min-width: 250px;
+  font-size: 18px;
+}
+
+.auth-menu.open .auth-content {
+  display: flex;
+  flex-direction: column;
+}
+
+input {
+  margin-bottom: 20px;
+  margin-top: 5px;
+  height: 20px;
+  padding: 14px 7px;
+  font-size: inherit;
+  color: gray;
+  border: 1px solid gray;
+  background: transparent;
+}
+
+.login-submit {
+  font-size: 16px;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.login-submit:hover {
+  color: gray;
+}
+
+.add-edit-buttons {
+  background-color: #999;
+  border: 1px solid #111;
+  margin: 10px 0;
+  color: #111;
+}
+
+.add-edit-buttons:hover {
+  background-color: gray;
+}
+/* ================================== BREADCRUMBS NAV / TITLE  ================================== */
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+
+  display: flex;
+  gap: 12px;
+}
+
+h1 a,
+h1 a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1 a:hover {
+  text-decoration: underline;
+}
+
+/* ================================== HOMEPAGE / MEMBER SELECTION  ================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 80px;
+}
+
+.card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+
+  text-decoration: none;
+  color: inherit;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+.card p {
+  margin-top: 15px;
+  font-size: 20px;
+  font-weight: bold;
+  align-items: center;
+  color: #ddd;
+}
+
+.card p span {
+  text-decoration: underline;
+}
+
+/* ================================== ADD PHOTOCARD/IDOL FORM  ================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1110;
+}
+
+.modal-content {
+  padding: 1.5rem;
+  background-color: #111;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 95vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.new-photocard-form,
+.edit-photocard-form,
+.new-idol-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 10px;
+}
+
+select {
+  background-color: #757575;
+  color: #eee;
+  border-color: #999;
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-size: 16px;
+}
+
+input {
+  background-color: #757575;
+  color: #eee;
+  border-color: #999;
+  padding: 12px 6px;
+  font-size: 16px;
+  margin: 0;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.image-input {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type='file'] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  height: auto;
+  width: 60%;
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+button[type='submit'] {
+  background-color: #eee;
+  border: 1px solid gray;
+  color: #111;
+  padding: 4px 8px;
+  min-width: fit-content;
+}
+
+.delete-button {
+  color: #eee;
+  background-color: #d72f2f !important;
+  border: 1px solid #111;
+
+  padding: 4px 8px;
+  min-width: fit-content;
+}
+
+/* ================================== WISHLIST FILTERING  ================================== */
+/* top buttons */
+.wishlist-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.wishlist-controls button,
+.filters-controls select {
+  background: none;
+  border: 1px solid #757575;
+  padding: 2px 6px;
+  font-size: 15px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* filters */
+.filters-controls {
+  max-height: 0;
+  overflow: hidden;
+}
+
+.filters-controls.open {
+  max-height: fit-content;
+
+  display: flex;
+  flex-direction: column;
+  background-color: #111;
+  gap: 8px;
+  padding: 8px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+  margin: 0px;
+}
+
+#apply-filters {
+  background-color: #757575;
+}
+
+/* ================================== CATEGORY COLLAPSIBLE LIST  ================================== */
+/* big headings: album, tour, miscellaneous etc. */
+.category-content {
+  margin-left: 20px;
+  margin-bottom: 15px;
+
+  max-height: 0;
+  overflow: hidden;
+}
+
+.category.open .category-content {
+  display: flex;
+  flex-direction: column;
+  max-height: fit-content;
+}
+
+.category-toggle {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 15px;
+
+  text-align: left;
+  line-height: 25px;
+  font-size: 25px;
+  font-family: inherit;
+  color: inherit;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.category-toggle span {
+  font-size: 14px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.category.open .category-toggle span {
+  transform: rotate(90deg);
+}
+
+/* ================================== SECTION COLLAPSIBLE LIST  ================================== */
+/* smaller headings: album names (eg. fever), tour names etc. */
+.section-content {
+  margin-left: 20px;
+
+  max-height: 0;
+  overflow: hidden;
+}
+
+.section.open .section-content {
+  display: flex;
+  max-height: fit-content;
+}
+
+.section-toggle {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 15px;
+
+  text-align: left;
+  line-height: 20px;
+  font-size: 20px;
+  font-family: inherit;
+  color: inherit;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-toggle span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.section.open .section-toggle span {
+  transform: rotate(90deg);
+}
+
+/* ================================== PHOTOCARD GRID  ================================== */
+:root {
+  --pc-size: 130px;
+}
+
+.photocards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.photocard {
+  display: flex;
+  flex-direction: column;
+  width: var(--pc-size);
+  text-decoration: none;
+  color: inherit;
+  gap: 0px;
+}
+
+.photocard img {
+  width: var(--pc-size);
+  aspect-ratio: 11/17;
+  object-fit: cover;
+}
+
+.photocard[data-owned='y'] img {
+  opacity: 0.3;
+}
+
+.image-wrapper {
+  position: relative;
+}
+
+.image-wrapper::after {
+  position: absolute;
+  left: 50%;
+  font-size: 60px;
+  font-weight: bold;
+  z-index: 2; /* make sure it's on top of the image */
+}
+
+.photocard[data-owned='y'] .image-wrapper::after {
+  content: '☑';
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.photocard[data-priority='1'] .image-wrapper::after {
+  content: '★';
+  position: absolute;
+  bottom: 5%;
+  transform: translate(-50%, 0);
+}
+
+.photocard p {
+  width: var(--pc-size);
+  font-size: 13px;
+  margin-top: 1px;
+  margin-bottom: 2px;
+  color: #999;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.photocard .add-edit-buttons {
+  margin-top: 0;
+}
+
+
+
+/* ================================== MDEIA QUERIES  ================================== */
+
+@media screen and (max-width: 1170px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 50px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  main {
+    padding: 10px 10px 10px 15px;
+  }
+  .auth-button {
+    font-size: 17px;
+  }
+
+  .logout-button, .edit-mode-button {
+    font-size: 15px;
+  }
+
+  .grid {
+    margin-top: 50px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 35px;
+  }
+
+  .card p {
+    font-size: 20px;
+  }
+
+  .arrow {
+    font-size: 25px;
+  }
+
+  .wishlist-controls button,
+  .filters-controls select {
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+
+  .control-buttons {
+    gap: 20px;
+  }
+
+  .filters-controls.open {
+    gap: 20px;
+    padding: 12px;
+  }
+
+  .filter-row,
+  .button-row {
+    gap: 15px;
+  }
+
+  .category-content,
+  .section-content {
+    margin-left: 0;
+  }
+
+  .category-toggle {
+    line-height: 20px;
+    font-size: 20px;
+  }
+
+  .category-toggle span,
+  .section-toggle span {
+    font-size: 15px;
+  }
+
+  .section-toggle {
+    line-height: 10px;
+    font-size: 15px;
+  }
+
+  :root {
+    --pc-size: 40px;
+  }
+
+  .photocards-grid {
+    gap: 3px;
+  }
+
+  .photocard p {
+    font-size: 7px;
+    margin-bottom: 0;
+  }
+
+  .photocard[data-priority='1'] .image-wrapper::after,
+  .photocard[data-owned='y'] .image-wrapper::after {
+    font-size: 25px;
+  }
+
+  .photocard .add-edit-buttons {
+    font-size: 7px;
+  }
+}
