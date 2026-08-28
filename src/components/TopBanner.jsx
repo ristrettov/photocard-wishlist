@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 
 export default function TopBanner () {
-  const [isOpen, setIsOpen] = useState(false)
   const [authOpen, setAuthOpen] = useState(false)
   const { isLoggedIn, signOut, signIn, editMode, toggleEditMode } = useAuth()
 
@@ -67,16 +66,6 @@ export default function TopBanner () {
               </div>
             </>
           )}
-        </div>
-        <div className={`socials-menu ${isOpen ? 'open' : ''}`}>
-          <button id='socials-button' onClick={() => setIsOpen(!isOpen)}>
-            ≡
-          </button>
-          <div className='socials-content'>
-            find me on:
-            <a href='https://www.vinted.co.uk/member/293648046'>vinted uk</a>
-            <a href='https://www.instagram.com/thewooverse'>bst insta</a>
-          </div>
         </div>
       </div>
     </div>
